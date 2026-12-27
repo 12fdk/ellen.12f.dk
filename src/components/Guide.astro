@@ -1,0 +1,169 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Badge from './Badge.astro';
+import Player from './Player.astro';
+import Steps from './Steps.astro';
+import { fill, guides, languages, pathFor } from '../i18n';
+import { GUIDES, isBoard, type Guide } from '../i18n/slugs';
+import { appLanguages, published, site, updated } from '../config';
+import { org, questions, website, app } from '../data';
+import { SHAPES, board, count, startCells, type Shape } from '../game/rules';
+import { BEST, solution } from '../game/solutions';
+import { boardHtml, boardImage, place, span } from '../game/layout';
+import { NAMES, TRIANGLE_STARTS, colour, colourCounts } from '../game/facts';
+
+interface Props { code: string; guide: Guide }
+const { code, guide } = Astro.props;
+const t = languages[code], g = guides[code], ui = g.ui, page = g[guide];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const here = site + pathFor(code, guide), to = (x: Guide) => base + pathFor(code, x);
+const shape: Shape = isBoard(guide) ? guide : guide === 'impossible' ? 'european' : 'triangle';
+const line = isBoard(guide) ? solution(guide) : [];
+const num = new Intl.NumberFormat(`${t.locale}-u-nu-latn`), country = new Intl.DisplayNames(t.locale, { type: 'region' });
+const date = new Intl.DateTimeFormat(`${t.locale}-u-nu-latn`, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated));
+
+/** Row and hole of a place on the board, counted from 1 like the player does. */
+const at = (i: number) => {
+	const holes = board(shape).holes, [r] = holes[i];
+	return [r + 1, i - holes.findIndex(([x]) => x === r) + 1];
+};
+const [startRow, startHole] = at(board(shape).start);
+const facts = [
+	[ui.holes, num.format(board(shape).holes.length)],
+	[ui.marbles, num.format(count(startCells(shape)))],
+	[ui.jumps, num.format(line.length)],
+	[ui.best, num.format(BEST[shape])],
+];
+const COLOURS = ['#c8452c', '#3f7d3a', '#2f6db3'];
+const forScripts = { play: t.play, shapes: t.shapes, daily: t.daily, solve: t.solve, locale: t.locale, at: ui.at };
+const data = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		org, website, app(code),
+		{
+			'@type': 'Article', '@id': `${here}#article`, headline: page.h1, description: page.description, inLanguage: code, url: here, mainEntityOfPage: here,
+			image: [`${site}img/og-${code}.jpg`], datePublished: published, dateModified: updated,
+			author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] }, isPartOf: { '@id': website['@id'] }, about: { '@id': `${site}#app` },
+		},
+		{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ellen', item: site + pathFor(code) }, { '@type': 'ListItem', position: 2, name: page.h1, item: here }] },
+		questions(here, code, page.faq),
+	],
+};
+---
+<Layout code={code} guide={guide} title={page.title} description={page.description} data={data}>
+	<Fragment slot="head">
+		<link rel="preload" as="image" href={boardImage(base, shape)} type="image/avif" fetchpriority="high" />
+		<link rel="preload" as="image" href={`${base}img/marbles.avif`} type="image/avif" />
+	</Fragment>
+	<Header code={code} guide={guide} />
+
+	<main class="guide">
+		<section class="hero">
+			<div class="offer">
+				<h1>{page.h1}</h1>
+				<p>{page.answer}</p>
+				{guide === 'daily' && <p id="daily-text" hidden></p>}
+				<Badge code={code} place="hero" />
+			</div>
+			<Player code={code} shape={shape} />
+		</section>
+
+		{isBoard(guide) && (
+			<section class="solution" id="solution">
+				<div class="replay">
+					<h2>{ui.solutionTitle}</h2>
+					<p>{ui.howToRead}</p>
+					<div class="board" id="replay-board" aria-hidden="true" set:html={boardHtml(base, shape, startCells(shape))} />
+					<div class="turns">
+						<button type="button" class="button line" id="replay-back" disabled>{ui.back}</button>
+						<p id="replay-at" role="status">{fill(ui.at, { n: 0, total: line.length })}</p>
+						<button type="button" class="button" id="replay-next">{ui.next}</button>
+					</div>
+				</div>
+				<ol>
+					{line.map((m, k) => {
+						const [r1, h1] = at(m.from), [r2, h2] = at(m.to);
+						return <li><button type="button" data-step={k + 1}>{fill(ui.step, { r1, h1, r2, h2 })}</button></li>;
+					})}
+				</ol>
+			</section>
+			<section class="facts">
+				<h2>{ui.facts}</h2>
+				<dl>
+					{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+				</dl>
+				<p>{ui.empty}: {fill(ui.hole, { row: startRow, hole: startHole })}</p>
+			</section>
+		)}
+
+		<section class="text">
+			{guide === 'rules' && <Steps code={code} />}
+			{page.sections.map((s, k) => (
+				<div class="part">
+					<h2>{s.title}</h2>
+					<div>
+						{s.text.map((p) => <p>{p}</p>)}
+						{guide === 'triangle' && k === 1 && (
+							<table>
+								<thead><tr><th scope="col">{g.triangle.table.start}</th><th scope="col">{g.triangle.table.games}</th><th scope="col">{g.triangle.table.wins}</th></tr></thead>
+								<tbody>{TRIANGLE_STARTS.map((x) => <tr><th scope="row">{g.triangle.table[x.start]}</th><td>{num.format(x.games)}</td><td>{num.format(x.wins)}</td></tr>)}</tbody>
+							</table>
+						)}
+						{guide === 'impossible' && k === 0 && (
+							<div class="board coloured" aria-hidden="true">
+								<img class="wood" src={boardImage(base, shape)} width="1400" height="1400" alt="" loading="lazy" />
+								<div class="layer" style={`--span:${span(shape)}`}>{board(shape).holes.map((h, i) => { const [x, y] = place(shape, i); return <i class="spot" style={`--x:${x};--y:${y};background:${COLOURS[colour(h)]}`} />; })}</div>
+							</div>
+						)}
+						{guide === 'impossible' && k === 1 && (
+							<table>
+								<thead><tr><th scope="col">{ui.board}</th><th scope="col">{g.impossible.table.colours}</th><th scope="col">{g.impossible.table.best}</th></tr></thead>
+								<tbody>{SHAPES.map((s) => <tr><th scope="row"><a href={to(s)}>{t.shapes[s]}</a></th><td><bdi>{colourCounts(s).join(', ')}</bdi></td><td>{BEST[s]}</td></tr>)}</tbody>
+							</table>
+						)}
+						{guide === 'names' && k === 2 && (
+							<table>
+								<thead><tr><th scope="col">{g.names.table.country}</th><th scope="col">{g.names.table.name}</th></tr></thead>
+								<tbody>{NAMES.map(([region, lang, name]) => <tr><th scope="row">{country.of(region)}</th><td lang={lang}>{name}</td></tr>)}</tbody>
+							</table>
+						)}
+					</div>
+				</div>
+			))}
+			<p class="dated"><time datetime={updated}>{fill(ui.updated, { date })}</time>, <a href="https://www.12f.dk/">12F</a>{(guide === 'names' || guide === 'english' || guide === 'plus') && <Fragment>. <a href="https://en.wikipedia.org/wiki/Peg_solitaire" rel="noopener">{ui.source}</a></Fragment>}</p>
+		</section>
+
+		<section class="faq" id="questions">
+			<h2>{ui.questions}</h2>
+			<div>{page.faq.map(({ q, a }) => <details open><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div>
+		</section>
+
+		<section class="others">
+			<h2>{ui.allBoards}</h2>
+			<ul>
+				{SHAPES.map((s) => (
+					<li><a href={to(s)} aria-current={s === guide ? 'page' : undefined}><img src={`${base}img/${s}-start.avif`} width="720" height="720" alt="" loading="lazy" /><strong>{t.shapes[s]}</strong></a></li>
+				))}
+			</ul>
+			<h2>{ui.more}</h2>
+			<ul class="reading">
+				{GUIDES.filter((x) => !isBoard(x) && x !== guide).map((x) => <li><a href={to(x)}>{g[x as 'rules'].name}</a></li>)}
+			</ul>
+		</section>
+
+		<section class="end">
+			<div class="words">
+				<h2>{t.hero.title}</h2>
+				<p>{t.app.free} {t.app.needs} {!appLanguages.includes(code) && ui.appLanguages}</p>
+				<Badge code={code} place="end" lazy />
+			</div>
+			<img class="tilt" src={`${base}img/tilt.avif`} width="1600" height="1156" alt={t.meta.imageAlt} loading="lazy" />
+		</section>
+	</main>
+
+	<Footer code={code} />
+	<script type="application/json" id="text" is:inline set:html={JSON.stringify(forScripts).replace(/</g, '\\u003c')} />
+	<script>import '../client/guide.ts';</script>
+</Layout>

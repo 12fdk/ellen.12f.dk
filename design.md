@@ -15,11 +15,18 @@ Fields of flat colour, no gradients. The rendered wood is the only texture. No c
 
 ## Type
 Gabarito 800 for headings, numbers and names. Figtree for everything else, 18 px. Never below 13 px.
+They have Latin letters only: Nunito stands in for Cyrillic and Vietnamese, Rubik for Arabic and Hebrew, and the phone's own font for the rest.
+Arabic and Hebrew pages run from right to left. The board never does.
 
 ## Pictures
 All wood is made by `tools/render`: overhead camera, one soft light from the top left. Never mix in other wood pictures or CSS gradients.
 Hole positions are in both `tools/render/src/main.rs` and `src/game/layout.ts`. Change both together.
-Phones are the live App Store screens, one set per language.
+Phones are the live App Store screens, one set per language of the app. Other languages use the English ones.
+
+## Guides
+Same bar, board and end as the front page. The answer to the page's question stands next to the board, in 40 to 60 words.
+Dark section: the perfect game, board and list side by side. On a phone a tap in the list brings the board back.
+Tables only for real numbers. The three colours on the proof board are for that picture only.
 
 ## Motion
 - A marble jumps in 380 ms: it lifts, its shadow moves away, it lands. Undo has no jump

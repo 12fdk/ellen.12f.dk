@@ -1,16 +1,18 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { updated } from './src/config.ts';
 
-const font = (name, cssVariable, weights) => ({
-	provider: fontProviders.fontsource(), name, cssVariable, weights, styles: ['normal'], subsets: ['latin'], fallbacks: ['system-ui', 'sans-serif'],
+const font = (name, cssVariable, weights, subsets = ['latin', 'latin-ext']) => ({
+	provider: fontProviders.fontsource(), name, cssVariable, weights, styles: ['normal'], subsets, fallbacks: ['system-ui', 'sans-serif'],
 });
 
 export default defineConfig({
 	site: 'https://ellen.12f.dk',
 	trailingSlash: 'always',
 	build: { inlineStylesheets: 'always' },
-	integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de', es: 'es', fr: 'fr', nl: 'nl' } } })],
+	integrations: [sitemap({ lastmod: new Date(updated) })],
 	// Downloaded when the site is built and served from this domain.
-	fonts: [font('Gabarito', '--font-title', ['400 900']), font('Figtree', '--font-text', ['300 900'])],
+	fonts: [font('Gabarito', '--font-title', ['400 900']), font('Figtree', '--font-text', ['300 900']),
+		font('Nunito', '--font-cyrillic', ['400 900'], ['cyrillic', 'cyrillic-ext', 'latin', 'latin-ext', 'vietnamese']), font('Rubik', '--font-rtl', ['400 900'], ['arabic', 'hebrew', 'latin'])],
 });

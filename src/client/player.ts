@@ -13,7 +13,7 @@ export function player() {
 	const root = $('play-board');
 	const view = new BoardView(root);
 	const t = text.play;
-	let shape: Shape = 'triangle';
+	let shape = root.dataset.shape as Shape;
 	let first: Cells = startCells(shape);
 	let cells: Cells = first;
 	let past: Move[] = [];
@@ -211,5 +211,5 @@ export function player() {
 		if (SHAPES.includes(s)) { track('board-pick', { board: s }); open(s); }
 	}));
 	load(shape);
-	return open;
+	return { open, load };
 }

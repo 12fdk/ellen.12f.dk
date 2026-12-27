@@ -1,0 +1,16 @@
+---
+import { languages, guides, pathFor } from '../i18n';
+import { GUIDES, isBoard } from '../i18n/slugs';
+interface Props { code: string }
+const { code } = Astro.props;
+const t = languages[code], g = guides[code], base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const [before, after] = t.footer.made.split('12F');
+---
+<footer>
+	<nav aria-label={g.ui.more}>
+		<a href={base + pathFor(code)}>Ellen</a>
+		{GUIDES.map((x) => <a href={base + pathFor(code, x)}>{isBoard(x) ? `${g.ui.solution}: ${t.shapes[x]}` : g[x].name}</a>)}
+	</nav>
+	<p>{before}<a href="https://www.12f.dk/">12F</a>{after}</p>
+	<a href="https://www.12f.dk/ellen/">{t.footer.site}</a>
+</footer>

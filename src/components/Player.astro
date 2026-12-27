@@ -1,0 +1,33 @@
+---
+import { fill, languages } from '../i18n';
+import { storeUrl } from '../config';
+import { board, count, startCells, type Shape } from '../game/rules';
+import { boardHtml, span } from '../game/layout';
+interface Props { code: string; shape: Shape }
+const { code, shape } = Astro.props;
+const t = languages[code], base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const label = (i: number) => {
+	const holes = board(shape).holes;
+	const [r] = holes[i];
+	return fill(i === board(shape).start ? t.play.empty : t.play.marble, { row: r + 1, hole: i - holes.findIndex(([x]) => x === r) + 1 });
+};
+---
+<div class="player" id="play">
+	<div class:list={["board", { "small-holes": span(shape) > 10 }]} id="play-board" data-shape={shape} role="group" aria-label={fill(t.play.label, { shape: t.shapes[shape] })} set:html={boardHtml(base, shape, startCells(shape), label)} />
+	<div class="bar">
+		<p class="state"><span id="board-name">{t.shapes[shape]}</span><strong id="left">{fill(t.play.left, { n: count(startCells(shape)) })}</strong></p>
+		<div class="slot">
+			<div class="controls" id="controls">
+				<button type="button" id="undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11H9" /></svg><span>{t.play.undo}</span></button>
+				<button type="button" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5c0-2.5-3-3.8-3-7.5a6 6 0 0 1 12 0c0 3.7-3 5-3 7.500zM10 21h4" /></svg><span>{t.play.hint} <b id="hints">3</b></span></button>
+				<button type="button" id="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.400M19.5 3.500v4.500H15" /></svg><span>{t.play.restart}</span></button>
+				<button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500z" /><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a7.8 7.8 0 0 1 0 11" /><path class="off" d="m16 9.5 5 5m0-5-5 5" /></svg><span>{t.play.sound}</span></button>
+			</div>
+			<div class="controls" id="result" hidden>
+				<button type="button" id="again" class="button line">{t.play.again}</button>
+				<a class="button" href={storeUrl(code)} data-store="result">{t.play.get}</a>
+			</div>
+		</div>
+		<p class="note" id="note" role="status">{t.play.start}</p>
+	</div>
+</div>

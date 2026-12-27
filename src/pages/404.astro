@@ -1,9 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import en from '../i18n/en';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Layout t={en} title="This hole is empty | Ellen" description="This page does not exist." index={false}>
+<Layout code="en" title="This hole is empty | Ellen" description="This page does not exist." index={false}>
 	<main class="lost">
 		<h1>This hole is empty</h1>
 		<p>There is no page at this address.</p>
