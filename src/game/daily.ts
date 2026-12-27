@@ -20,6 +20,10 @@ function generator(seed: number) {
 	};
 }
 
+/** From 2027-01-15 the app makes its puzzles in a new way (12fdk/Ellen#197). Until that is copied here,
+ *  the page must not say that the puzzles are the same. */
+export const sameAsApp = (year: number, month: number, day: number) => year * 10000 + month * 100 + day < 20270115;
+
 export type Daily = { shape: Shape; cells: Cells };
 
 export function daily(year: number, month: number, day: number): Daily {

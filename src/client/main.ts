@@ -1,5 +1,5 @@
 import { count } from '../game/rules.ts';
-import { daily } from '../game/daily.ts';
+import { daily, sameAsApp } from '../game/daily.ts';
 import { BoardView } from './board.ts';
 import { say, text, track } from './page.ts';
 import { player } from './player.ts';
@@ -12,7 +12,7 @@ solve();
 const now = new Date();
 const today = daily(now.getFullYear(), now.getMonth() + 1, now.getDate());
 new BoardView(document.getElementById('daily-board')!).draw(today.shape, today.cells);
-document.getElementById('daily-text')!.textContent = say(text.daily.text, {
+document.getElementById('daily-text')!.textContent = say(sameAsApp(now.getFullYear(), now.getMonth() + 1, now.getDate()) ? text.daily.text : text.daily.board, {
 	date: new Intl.DateTimeFormat(text.locale, { dateStyle: 'long' }).format(now),
 	shape: text.shapes[today.shape],
 	n: count(today.cells),

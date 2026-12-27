@@ -47,7 +47,7 @@ export default {
 		],
 	},
 	boards: {
-		title: 'Zeven borden, en hoe ver je op elk kunt komen',
+		title: 'Zeven borden om te verslaan',
 		text: 'Op sommige borden kan er nooit maar één knikker overblijven. We hebben ze allemaal doorgerekend, zodat je weet wat een perfect spel is.',
 		holes: '{n} gaten',
 		bestOne: 'Best mogelijk: 1 knikker',
@@ -64,6 +64,7 @@ export default {
 	daily: {
 		title: 'Bord van vandaag',
 		text: '{date}: het bord {shape} met {n} knikkers. De app heeft vandaag dezelfde puzzel.',
+		board: '{date}: het bord {shape} met {n} knikkers.',
 		wait: 'Elke dag een nieuwe puzzel, hier en in de app hetzelfde.',
 		streak: 'Speel het in de app om een reeks op te bouwen.',
 		play: 'Speel het bord van vandaag',
@@ -87,7 +88,7 @@ export default {
 	faq: {
 		title: 'Vragen over het solitaire pinnenspel',
 		items: [
-			{ q: 'Wat is het solitaire pinnenspel?', a: 'Het solitaire pinnenspel, ook wel peg solitaire, is een bordspel voor één speler. Je laat knikkers of pinnen over elkaar springen en haalt de overspringende eruit. Het doel is er zo min mogelijk over te houden, bij voorkeur één.' },
+			{ q: 'Wat is het solitaire pinnenspel?', a: 'Het solitaire pinnenspel, ook wel peg solitaire, is een bordspel voor één speler. Je laat knikkers of pinnen over elkaar springen en haalt weg waar je overheen springt. Het doel is om er zo min mogelijk over te houden, het liefst één.' },
 			{ q: 'Kan op elk bord één knikker overblijven?', a: 'Nee. Met de startgaten die Ellen gebruikt, kan dat op de borden Engels, Driehoek en Plus. Op Europees, Ruit en Cirkel is twee het beste resultaat, en op Pijl drie.' },
 			{ q: 'Hoeveel sprongen telt een perfect spel?', a: 'Op het Engelse bord zijn er 31 sprongen nodig om van 32 knikkers naar één te gaan. Op de driehoek met 15 gaten zijn het er 13. Elke sprong haalt één knikker weg.' },
 			{ q: 'Hoe win ik het driehoekspel?', a: 'Begin met het bovenste gat leeg en maak 13 sprongen zonder vast te lopen. Op deze pagina kun je hints gebruiken: bij de driehoek bekijken ze elk mogelijk spelverloop en tonen ze een sprong waarmee het beste resultaat nog kan.' },

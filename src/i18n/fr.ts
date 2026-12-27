@@ -47,7 +47,7 @@ export default {
 		],
 	},
 	boards: {
-		title: 'Sept plateaux, et le meilleur résultat sur chacun',
+		title: 'Sept plateaux à maîtriser',
 		text: 'Certains plateaux ne peuvent jamais finir avec une seule bille. Nous les avons tous analysés par ordinateur, pour que vous sachiez ce qu’est une partie parfaite.',
 		holes: '{n} trous',
 		bestOne: 'Meilleur résultat\u00a0: 1 bille',
@@ -64,6 +64,7 @@ export default {
 	daily: {
 		title: 'Plateau du jour',
 		text: '{date}\u00a0: le plateau {shape} avec {n} billes. L’application a la même énigme aujourd’hui.',
+		board: '{date}\u00a0: le plateau {shape} avec {n} billes.',
 		wait: 'Une nouvelle énigme chaque jour, la même ici et dans l’application.',
 		streak: 'Jouez dans l’application pour commencer une série.',
 		play: 'Jouer au plateau du jour',

@@ -47,7 +47,7 @@ export default {
 		],
 	},
 	boards: {
-		title: 'Siete tableros y hasta dónde puedes llegar en cada uno',
+		title: 'Siete tableros por superar',
 		text: 'En algunos tableros nunca puede quedar una sola ficha. Los hemos analizado por ordenador para que sepas qué es una partida perfecta.',
 		holes: '{n} huecos',
 		bestOne: 'Mejor resultado: 1 ficha',
@@ -64,6 +64,7 @@ export default {
 	daily: {
 		title: 'Tablero de hoy',
 		text: '{date}: el tablero {shape} con {n} fichas. La app tiene hoy el mismo puzle.',
+		board: '{date}: el tablero {shape} con {n} fichas.',
 		wait: 'Un puzle nuevo cada día, el mismo aquí y en la app.',
 		streak: 'Juégalo en la app para crear una racha.',
 		play: 'Jugar el tablero de hoy',

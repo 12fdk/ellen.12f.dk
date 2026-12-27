@@ -47,7 +47,7 @@ export default {
 		],
 	},
 	boards: {
-		title: 'Sieben Bretter und was auf jedem möglich ist',
+		title: 'Sieben Bretter, ein Ziel',
 		text: 'Auf manchen Brettern kann nie nur eine Kugel übrig bleiben. Wir haben alle durchgerechnet, damit du weißt, was ein perfektes Spiel ist.',
 		holes: '{n} Löcher',
 		bestOne: 'Bestmöglich: 1 Kugel',
@@ -64,6 +64,7 @@ export default {
 	daily: {
 		title: 'Heutiges Brett',
 		text: '{date}: das Brett „{shape}“ mit {n} Kugeln. In der App wartet heute dasselbe Rätsel.',
+		board: '{date}: das Brett „{shape}“ mit {n} Kugeln.',
 		wait: 'Jeden Tag ein neues Rätsel, hier und in der App dasselbe.',
 		streak: 'Spiel es in der App, um eine Serie aufzubauen.',
 		play: 'Heutiges Brett spielen',

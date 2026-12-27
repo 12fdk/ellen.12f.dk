@@ -46,7 +46,7 @@ export default {
 		],
 	},
 	boards: {
-		title: 'Seven boards, and the best you can do on each',
+		title: 'Seven boards to beat',
 		text: 'Some boards can never end with one marble. We searched them with a solver, so you know what a perfect game is.',
 		holes: '{n} holes',
 		bestOne: 'Best possible: 1 marble',
@@ -63,6 +63,7 @@ export default {
 	daily: {
 		title: "Today's board",
 		text: '{date}: the {shape} board with {n} marbles. The app has the same puzzle today.',
+		board: '{date}: the {shape} board with {n} marbles.',
 		wait: 'A new puzzle every day, the same one here and in the app.',
 		streak: 'Play it in the app to build a streak.',
 		play: "Play today's board",

@@ -166,7 +166,7 @@ export function player() {
 		cells.forEach((_, i) => {
 			const [a, b] = place(shape, i);
 			const along = (a - x) * dir[0] + (b - y) * dir[1], side = Math.abs((a - x) * dir[1]) + Math.abs((b - y) * dir[0]);
-			if (along > 0.3 && along + side * 2 < score) { score = along + side * 2; best = i; }
+			if (along > 0.3 && along + side < score) { score = along + side; best = i; }
 		});
 		if (best >= 0) focusHole(best);
 	});
