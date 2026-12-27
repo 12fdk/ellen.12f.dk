@@ -1,43 +1,47 @@
 ---
 import { Font } from 'astro:assets';
-import { codes, languages, pathFor, type Text } from '../i18n';
-import { umamiId } from '../config';
+import { codes, direction, languages, pathFor } from '../i18n';
+import type { Guide } from '../i18n/slugs';
+import { site, umamiId } from '../config';
 import '../styles/global.css';
 
-interface Props { t: Text; title: string; description: string; path?: string; index?: boolean; data?: object }
-const { t, title, description, path, index = true, data } = Astro.props;
+interface Props { code: string; title: string; description: string; guide?: Guide; index?: boolean; data?: object }
+const { code, title, description, guide, index = true, data } = Astro.props;
+const t = languages[code], path = pathFor(code, guide);
+// Gabarito and Figtree have Latin letters only
+const more = /^(ru|uk|bg|vi)$/.test(code) ? '--font-cyrillic' : /^(ar|he)$/.test(code) ? '--font-rtl' : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const site = 'https://ellen.12f.dk/';
 ---
 <!doctype html>
-<html lang={t.lang} data-base={base}>
+<html lang={code} dir={direction(code)} data-base={base}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{index ? <link rel="canonical" href={site + path} /> : <meta name="robots" content="noindex" />}
-		{index && codes.map((c) => <link rel="alternate" hreflang={c} href={site + pathFor(c)} />)}
-		{index && <link rel="alternate" hreflang="x-default" href={site} />}
+		{index && codes.map((c) => <link rel="alternate" hreflang={c} href={site + pathFor(c, guide)} />)}
+		{index && <link rel="alternate" hreflang="x-default" href={site + pathFor('en', guide)} />}
 		<meta name="theme-color" content="#ffc23a" />
 		<meta name="color-scheme" content="light" />
 		<meta name="apple-itunes-app" content="app-id=6760114432" />
 		<link rel="icon" href={`${base}img/icon-64.png`} type="image/png" />
 		<link rel="apple-touch-icon" href={`${base}img/icon-180.png`} />
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={guide ? 'article' : 'website'} />
 		<meta property="og:site_name" content="Ellen" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={site + (path ?? '')} />
+		<meta property="og:url" content={site + path} />
 		<meta property="og:locale" content={t.locale.replace('-', '_')} />
-		<meta property="og:image" content={`${site}img/og-${t.lang}.jpg`} />
+		<meta property="og:image" content={`${site}img/og-${code}.jpg`} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={t.meta.imageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<slot name="head" />
-		<Font cssVariable="--font-title" preload />
-		<Font cssVariable="--font-text" preload />
+		<Font cssVariable="--font-title" preload={[{ subset: 'latin' }]} />
+		<Font cssVariable="--font-text" preload={[{ subset: 'latin' }]} />
+		{more && <Font cssVariable={more} />}
 		{data && <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />}
 		{umamiId && <script is:inline defer src="https://umami.robert-jensen.dk/script.js" data-website-id={umamiId} data-domains="ellen.12f.dk"></script>}
 	</head>

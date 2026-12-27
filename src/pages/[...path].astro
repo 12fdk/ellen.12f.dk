@@ -1,0 +1,13 @@
+---
+import Landing from '../components/Landing.astro';
+import GuidePage from '../components/Guide.astro';
+import { codes, pathFor } from '../i18n';
+import { GUIDES, type Guide } from '../i18n/slugs';
+// Every language has the front page and all the guides
+export const getStaticPaths = () => codes.flatMap((code) => [undefined, ...GUIDES].map((guide) => ({
+	params: { path: pathFor(code, guide).replace(/\/$/, '') || undefined }, props: { code, guide },
+})));
+interface Props { code: string; guide?: Guide }
+const { code, guide } = Astro.props;
+---
+{guide ? <GuidePage code={code} guide={guide} /> : <Landing code={code} />}

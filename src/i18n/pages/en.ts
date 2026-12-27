@@ -1,0 +1,195 @@
+// The guides below the front page. English is the source, like in ../en.ts.
+// Every number here is checked: tests/guides.test.ts or the source named on the page.
+export default {
+	ui: {
+		solution: 'Solution',
+		solutionTitle: 'A perfect game, jump by jump',
+		howToRead: 'Count rows from the top and holes from the left. Tap a jump to see the board after it.',
+		step: 'Row {r1}, hole {h1} to row {r2}, hole {h2}',
+		at: 'Jump {n} of {total}',
+		next: 'Next jump',
+		back: 'Back',
+		facts: 'The board in numbers',
+		holes: 'Holes',
+		marbles: 'Marbles at the start',
+		empty: 'Empty hole at the start',
+		hole: 'Row {row}, hole {hole}',
+		best: 'Fewest marbles you can leave',
+		jumps: 'Jumps in a perfect game',
+		board: 'Board',
+		questions: 'Questions',
+		more: 'More about peg solitaire',
+		allBoards: 'Solutions for all seven boards',
+		updated: 'Updated {date}',
+		source: 'Source: Wikipedia',
+		appLanguages: 'The app itself is in English, German, Spanish, French and Dutch.',
+	},
+	rules: {
+		title: 'How to play peg solitaire: rules and tips',
+		description: 'The rules of peg solitaire in three steps, tips that help you leave fewer marbles, and a wooden board to practise on right here.',
+		name: 'How to play',
+		h1: 'How to play peg solitaire',
+		answer: 'Peg solitaire is a board game for one player. Jump a marble over the one next to it into an empty hole, and take away the marble you jumped over. Go on until no marble can jump. The goal is to leave as few marbles as possible.',
+		sections: [
+			{ title: 'The rules', text: ['Every hole has a marble except one. A marble can jump only over a marble right next to it, and only when the hole behind that marble is empty.', 'You jump in a straight line, never around a corner. On square boards you jump up, down, left and right. On the triangle you can jump along all three directions of the board.', 'Each jump takes away exactly one marble. The game is over when no marble can jump.'] },
+			{ title: 'Tips that help you leave fewer marbles', text: ['Work from the edge towards the middle. A marble alone on the edge is hard to bring back.', 'Empty the corners early. No marble can jump over a marble in a corner, so it has to jump out by itself.', 'Finish one part of the board before you start on the next, and look two jumps ahead before you move.', 'Undo is a good teacher. When you get stuck, go back to the last place where you had a choice.'] },
+			{ title: 'Which board to start with', text: ['Start with the triangle. It has 15 holes, and a perfect game takes 13 jumps. Then try the English board, the classic one, with 33 holes and 31 jumps.'] },
+		],
+		faq: [
+			{ q: 'Can you jump diagonally in peg solitaire?', a: 'Not on square boards such as the English one, where you jump up, down, left or right. On the triangle you can jump along the two slanted sides and along the rows.' },
+			{ q: 'When have you won?', a: 'You win when one marble is left. On boards where that is impossible, the best game leaves two or three marbles.' },
+		],
+	},
+	triangle: {
+		title: 'Triangle peg game: solution in 13 jumps',
+		description: 'How to win the triangle peg game with 15 holes: all 13 jumps, the best hole to start from, and a board where you can try it yourself.',
+		h1: 'How to solve the triangle peg game',
+		answer: 'With the top hole empty, you can win the triangle peg game with 15 holes in 13 jumps. Every jump takes away one marble, so 14 marbles become one. Follow the 13 jumps below, or play the board first.',
+		sections: [
+			{ title: 'How hard is the triangle?', text: ['We counted every possible game. With the top hole empty there are 568,630 different games, and 29,760 of them end with one marble. That is about 1 in 19.', 'The worst you can do from there is to get stuck with 8 marbles.'] },
+			{ title: 'The best hole to start from', text: ['You can win from every starting hole, but some are much kinder. The middle of a side gives the most winning games, about 1 in 13. The three holes in the centre of the board are the hardest: only about 1 in 89 games ends with one marble.'] },
+			{ title: 'Tips for the triangle', text: ['The two first jumps mirror each other, so it does not matter which one you choose.', 'Get the marbles out of the three corners. No marble can jump over them there.'] },
+		],
+		faq: [
+			{ q: 'Can you always win the triangle peg game?', a: 'You can win from every starting hole, but not from every position. One wrong jump can make it impossible to end with one marble.' },
+			{ q: 'Where does the last marble end?', a: 'With the top hole empty at the start, the last marble can end in only four holes: the top hole, the middle of the bottom row, or either end of row 4.' },
+		],
+		table: { start: 'Empty hole at the start', games: 'Possible games', wins: 'End with one marble', corner: 'A corner', next: 'Next to a corner', side: 'The middle of a side', centre: 'One of the three centre holes' },
+	},
+	english: {
+		title: 'Peg solitaire solution: 32 marbles to 1',
+		description: 'The solution to English peg solitaire with 33 holes: all 31 jumps, from 32 marbles to one in the middle. Step through it or play it yourself.',
+		h1: 'How to solve English peg solitaire',
+		answer: 'English peg solitaire has 33 holes and starts with 32 marbles and an empty hole in the middle. A perfect game takes 31 jumps and ends with one marble in the middle. Here are all 31 jumps in order.',
+		sections: [
+			{ title: 'The classic board', text: ['The English board is a cross with three holes across each arm. It is the board most people think of when they hear peg solitaire.', 'The board looks the same from all four sides, so the four possible first jumps are really one and the same.'] },
+			{ title: 'Where the last marble can end', text: ['With the middle hole empty at the start, a last single marble can end in only five holes: the middle, or the middle hole at the outer end of one of the four arms.'] },
+			{ title: 'Tips for the English board', text: ['Clear one arm at a time, and keep a few marbles in the middle to help the others out.', 'A marble in the corner of an arm can never be jumped over. It has to jump out by itself, so move it while it still has a neighbour.'] },
+		],
+		faq: [
+			{ q: 'What is the shortest solution?', a: 'It always takes 31 jumps. If several jumps in a row with the same marble count as one move, the shortest solution has 18 moves. Ernest Bergholt found it in 1912, and John Beasley proved in 1964 that no shorter one exists.' },
+			{ q: 'Why does it take 31 jumps?', a: 'Each jump takes away one marble. To go from 32 marbles to one you must take away 31.' },
+		],
+	},
+	european: {
+		title: 'European peg solitaire: solution, 37 holes',
+		description: 'The best game on the European or French solitaire board with 37 holes: 34 jumps that leave two marbles, and why one is impossible.',
+		h1: 'How to solve European peg solitaire',
+		answer: 'The European board, also called the French board, has 37 holes. With the middle hole empty you can never end with one marble. The best possible result is two marbles, and it takes 34 jumps. Here they are, one by one.',
+		sections: [
+			{ title: 'Four holes more than the English board', text: ['The European board is the English cross with one extra hole in each of the four inner corners. It looks rounder and has more ways to jump.', 'Those four holes also change what is possible. On the English board you can leave one marble. Here, with the same empty hole in the middle, you can not.'] },
+			{ title: 'Why two is the best result', text: ['Colour the holes along the diagonals in three colours. At the start there are 12 marbles on each colour. A single last marble would need numbers that never come up from there.'] },
+			{ title: 'Tips for the European board', text: ['Aim for two marbles, not one. Then you know when you have played a perfect game.', 'Use the extra corner holes early, while they still have neighbours to jump over.'] },
+		],
+		faq: [
+			{ q: 'What is the difference between the English and the European board?', a: 'The English board has 33 holes and the European board has 37. The four extra holes sit in the inner corners of the cross.' },
+			{ q: 'Is two marbles a perfect game?', a: 'Yes. With the middle hole empty at the start, no one can leave fewer than two marbles on the European board.' },
+		],
+	},
+	diamond: {
+		title: 'Diamond peg solitaire: solution, 41 holes',
+		description: 'The best game on the diamond peg solitaire board with 41 holes: 38 jumps that leave two marbles. Follow every jump or play it here.',
+		h1: 'How to solve diamond peg solitaire',
+		answer: 'The diamond board has 41 holes and starts with 40 marbles. With the middle hole empty the best possible result is two marbles, after 38 jumps. One marble is impossible. Below you see every jump of a perfect game.',
+		sections: [
+			{ title: 'A board with a difficult edge', text: ['The diamond has 16 holes along its edge, and no marble can ever jump over a marble that sits in one of them. Every marble on the edge has to jump in by itself, and that is what makes this board hard.'] },
+			{ title: 'Why two is the best result', text: ['Colour the holes along the diagonals in three colours. At the start the colours have 14, 14 and 12 marbles. All three numbers are even, and from there one single marble is impossible.'] },
+			{ title: 'Tips for the diamond', text: ['Bring marbles in from the edge as early as you can.', 'Do not empty the middle too fast. The marbles on the edge need something to jump over.'] },
+		],
+		faq: [
+			{ q: 'Can you end with one marble on the diamond board?', a: 'Not when the middle hole is empty at the start. The best possible result is two marbles.' },
+			{ q: 'How many jumps does a perfect game on the diamond take?', a: 'It takes 38 jumps to go from 40 marbles to two.' },
+		],
+	},
+	plus: {
+		title: 'Plus peg solitaire: solution, 45 holes',
+		description: 'How to solve the plus-shaped peg solitaire board with 45 holes: all 43 jumps from 44 marbles to one in the middle. Follow it or play it.',
+		h1: 'How to solve plus peg solitaire',
+		answer: 'The plus board has 45 holes and starts with 44 marbles. You can end with one marble in the middle, and it takes 43 jumps. It is the largest of the seven boards in Ellen where one marble is possible.',
+		sections: [
+			{ title: 'The English board with longer arms', text: ['The plus has the same shape as the English board, but each arm is three holes long instead of two. That gives 12 more holes and 12 more jumps.', 'The German Johann Christian Wiegleb described a board with 45 holes in 1779.'] },
+			{ title: 'Tips for the plus', text: ['The long arms are the problem. Marbles at the outer end need two or more jumps to reach the middle, so start on them early.', 'Take one arm at a time, and leave marbles near the middle for the arms you have not emptied yet.'] },
+		],
+		faq: [
+			{ q: 'Can you end with one marble on the plus board?', a: 'Yes. With the middle hole empty at the start, a perfect game ends with one marble in the middle after 43 jumps.' },
+			{ q: 'Is the plus harder than the English board?', a: 'It is longer. The English board takes 31 jumps and the plus takes 43, so there are more places to make a mistake.' },
+		],
+	},
+	circle: {
+		title: 'Circle peg solitaire: solution, 49 holes',
+		description: 'The best game on the round peg solitaire board with 49 holes: 46 jumps that leave two marbles. See every jump or play the board here.',
+		h1: 'How to solve circle peg solitaire',
+		answer: 'The circle board has 49 holes and starts with 48 marbles. With the middle hole empty the best possible result is two marbles, after 46 jumps. It is the largest board in Ellen and the longest perfect game.',
+		sections: [
+			{ title: 'The longest game', text: ['A perfect game on the circle takes 46 jumps, against 31 on the English board. There is a lot of space in the middle, so the first part feels easy. The last ten marbles decide the game.'] },
+			{ title: 'Why two is the best result', text: ['Colour the holes along the diagonals in three colours. At the start the colours have 18, 18 and 12 marbles. All three numbers are even, and from there one single marble is impossible.'] },
+			{ title: 'Tips for the circle', text: ['Four holes stick out: one at the top, one at the bottom and one on each side. A marble there can only jump straight in, so bring it in early.', 'Work around the edge first, and keep the marbles together. Two groups far from each other rarely meet again.'] },
+		],
+		faq: [
+			{ q: 'Can you end with one marble on the circle board?', a: 'Not when the middle hole is empty at the start. The best possible result is two marbles.' },
+			{ q: 'How many jumps does a perfect game on the circle take?', a: 'It takes 46 jumps to go from 48 marbles to two.' },
+		],
+	},
+	arrow: {
+		title: 'Arrow peg solitaire: solution, 29 holes',
+		description: 'The best game on the arrow peg solitaire board with 29 holes: 25 jumps that leave three marbles. See every jump or play the board here.',
+		h1: 'How to solve arrow peg solitaire',
+		answer: 'The arrow board has 29 holes and starts with 28 marbles. The best possible result is three marbles, after 25 jumps. We searched every position the board can reach, and none of them has fewer than three marbles.',
+		sections: [
+			{ title: 'Small, but not easy', text: ['The arrow is the second smallest board in Ellen, and the only one where three marbles is a perfect game.', 'A single line of four holes sticks out to the right. Marbles there can only jump along the line, never up or down.'] },
+			{ title: 'Tips for the arrow', text: ['Look after the line first. Our perfect game begins with a jump from the line into the empty hole.', 'There are only two possible first jumps: one from the right and one from the left.', 'Watch the two sharp corners on the left. No marble can jump over a marble there.'] },
+		],
+		faq: [
+			{ q: 'Can you end with one marble on the arrow board?', a: 'No. With the starting hole used in Ellen, three marbles is the best possible result.' },
+			{ q: 'How do you know that three is the best?', a: 'Our solver went through every position that can come up on the board. No game ends with one or two marbles.' },
+		],
+	},
+	impossible: {
+		title: 'Why some solitaire boards never end with one',
+		description: 'A short proof with three colours shows why some peg solitaire boards can never end with one marble. With the best result for seven boards.',
+		name: 'Why one marble is sometimes impossible',
+		h1: 'Why some boards can never end with one marble',
+		answer: 'On some peg solitaire boards one last marble is impossible, no matter how well you play. Colour the holes in three colours along the diagonals. If all three colours start with an even number of marbles, you can never end with one.',
+		sections: [
+			{ title: 'The proof with three colours', text: ['Colour the holes along the diagonals: red, green, blue, red, green, blue. Any three holes in a line now have three different colours.', 'A jump uses three holes in a line. Two of the colours lose one marble and the third gains one. So with every jump, all three numbers change between even and odd at the same time.', 'If all three numbers are even at the start, they are always all even or all odd. One last marble would mean one, zero and zero: one odd number and two even ones. That can never happen.'] },
+			{ title: 'The seven boards', text: ['The table shows how many marbles each colour has at the start. On the European, diamond and circle boards all three numbers are even, so two marbles is the best you can do.', 'The arrow is special. The colours do not rule out one marble, but a search through every position shows that three is the best result.'] },
+		],
+		faq: [
+			{ q: 'Which peg solitaire boards can end with one marble?', a: 'With the starting holes used in Ellen, the triangle, English and plus boards can end with one marble. The European, diamond and circle boards end with two at best, and the arrow with three.' },
+			{ q: 'Does the starting hole matter?', a: 'Yes. Another empty hole at the start changes the number of marbles on each colour, and that can change the best possible result.' },
+		],
+		table: { colours: 'Marbles on each colour', best: 'Fewest marbles you can leave' },
+	},
+	daily: {
+		title: 'Daily peg solitaire: a new puzzle every day',
+		description: "Play today's peg solitaire puzzle on a wooden board, free and without an account. A new puzzle every day on one of seven boards.",
+		name: 'Daily puzzle',
+		h1: 'Daily peg solitaire',
+		answer: 'Here is a new peg solitaire puzzle every day. The date decides which of the seven boards you get and which holes are empty. Play it right here in the browser, free and without an account.',
+		sections: [
+			{ title: 'How the daily puzzle works', text: ['The board changes from day to day: triangle, arrow, English, European, diamond, plus or circle. Some marbles are already gone when you start, so every day needs a new plan.', 'The rules are the same as always. Jump over a marble, take it away, and leave as few as you can. You have three hints.'] },
+			{ title: 'Keep a streak in the app', text: ['Ellen for iPhone has a daily puzzle too. It counts how many days in a row you have played, and it works without internet.'] },
+		],
+		faq: [
+			{ q: 'When does the new puzzle come?', a: 'At midnight where you are. The page uses the date on your own phone or computer.' },
+			{ q: 'Does the daily puzzle cost anything?', a: 'No. It is free here and in the app, without ads.' },
+		],
+	},
+	names: {
+		title: 'Peg solitaire history and names around the world',
+		description: 'Senku, Solo noble, Brainvita, Resta Um: one game with many names. Read where peg solitaire comes from and what it is called in other countries.',
+		name: 'History and names',
+		h1: 'The history and many names of peg solitaire',
+		answer: 'Peg solitaire is more than 300 years old. The first sure signs of it come from France in 1697. Since then it has spread around the world, and it has a different name in almost every country.',
+		sections: [
+			{ title: 'From the French court to your phone', text: ['In August 1697 the French magazine Mercure galant printed the board, the rules and some puzzles. An engraving from the same year shows the Princess of Soubise with the game beside her.', 'In 1710 the mathematician Gottfried Wilhelm Leibniz wrote about the game. In 1779 Johann Christian Wiegleb described a larger board with 45 holes.', 'In 1912 Ernest Bergholt solved the English board in 18 moves. In 1964 John Beasley proved that no one can do it in fewer.'] },
+			{ title: 'The prisoner in the Bastille', text: ['A popular story says that a prisoner in the Bastille in Paris invented the game to pass the time. It is a good story, but there is no proof of it.'] },
+			{ title: 'What the game is called', text: ['Most names say one of two things: that you play alone, or that you play with pegs or marbles in holes. Here are some of them.'] },
+		],
+		faq: [
+			{ q: 'Is Senku the same as peg solitaire?', a: 'Yes. Senku is the usual name in Spanish. The rules are the same.' },
+			{ q: 'Is peg solitaire the same as the card game solitaire?', a: 'No. They share a name because you play both alone. Peg solitaire is played with pegs or marbles on a board with holes.' },
+		],
+		table: { country: 'Country', name: 'Name' },
+	},
+};

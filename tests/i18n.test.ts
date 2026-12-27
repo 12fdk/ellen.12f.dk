@@ -1,43 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { languages } from '../src/i18n/index.ts';
+import { codes, guides, languages, pathFor } from '../src/i18n/index.ts';
+import { GUIDES, slug } from '../src/i18n/slugs.ts';
+import { flatten, problems } from '../tools/check-text.mjs';
 
-const keys = (value: unknown): string[] =>
-	Object.keys(value as object).sort();
+test('there are 36 languages, all with guides', () => {
+	assert.equal(codes.length, 36);
+	assert.deepEqual(Object.keys(guides), codes);
+});
 
-function walk(path: string[], en: unknown, other: unknown, lang: string) {
-	if (Array.isArray(en)) {
-		assert.ok(Array.isArray(other), `${lang}: ${path.join('.')} is not a list`);
-		assert.equal(other.length, en.length, `${lang}: ${path.join('.')} has a different length`);
-		en.forEach((v, i) => walk([...path, String(i)], v, (other as unknown[])[i], lang));
-		return;
-	}
-	if (en !== null && typeof en === 'object') {
-		assert.ok(other !== null && typeof other === 'object' && !Array.isArray(other), `${lang}: ${path.join('.')} is not an object`);
-		assert.deepEqual(keys(other), keys(en), `${lang}: ${path.join('.')} has different keys`);
-		for (const k of keys(en)) walk([...path, k], (en as Record<string, unknown>)[k], (other as Record<string, unknown>)[k], lang);
-		return;
-	}
-	assert.equal(typeof en, typeof other, `${lang}: ${path.join('.')} has a different type`);
-	if (typeof en === 'string') {
-		assert.equal(typeof other, 'string', `${lang}: ${path.join('.')} is not a string`);
-		const text = other as string;
-		assert.ok(text.length > 0, `${lang}: ${path.join('.')} is empty`);
-		const ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-		assert.deepEqual(ph(text), ph(en), `${lang}: ${path.join('.')} has different placeholders`);
+for (const code of codes.filter((c) => c !== 'en')) {
+	for (const [name, all] of [['front page', languages], ['guides', guides]] as const) {
+		test(`${code} ${name}: same keys, placeholders and numbers as English`, () => {
+			const en = flatten(all.en) as Record<string, string>, own = flatten(all[code]) as Record<string, string>;
+			assert.deepEqual(Object.keys(own).sort(), Object.keys(en).sort());
+			const wrong = Object.keys(en).filter((k) => !/^(lang|name|locale)$/.test(k))
+				.flatMap((k) => problems(k, en[k], own[k], code).map((p: string) => `${k}: ${p}: ${own[k]}`));
+			assert.deepEqual(wrong, []);
+			if (all === languages) assert.equal(own.lang, code);
+		});
 	}
 }
 
-const en = languages.en;
-const others = Object.entries(languages).filter(([code]) => code !== 'en');
-assert.ok(others.length === 4, 'there are four languages besides English');
-
-for (const [code, text] of others) {
-	test(`${code} has the same shape and placeholders as English`, () => {
-		walk([], en, text, code);
-	});
-	test(`${code} has short meta text`, () => {
-		assert.ok(text.meta.title.length <= 60, `meta.title is ${text.meta.title.length} characters`);
-		assert.ok(text.meta.description.length <= 160, `meta.description is ${text.meta.description.length} characters`);
-	});
-}
+test('every page has its own address, title and description', () => {
+	const paths = codes.flatMap((c) => [pathFor(c), ...GUIDES.map((g) => pathFor(c, g))]);
+	assert.equal(new Set(paths).size, paths.length);
+	for (const c of codes) {
+		for (const g of GUIDES) assert.match(slug(c, g), /^[a-z0-9]+(-[a-z0-9]+)*$/);
+		for (const k of ['title', 'description'] as const) {
+			const all = [languages[c].meta[k], ...GUIDES.map((g) => guides[c][g][k])];
+			assert.equal(new Set(all).size, all.length, `${c}: two pages have the same ${k}`);
+		}
+	}
+});

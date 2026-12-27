@@ -1,0 +1,12 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { languages } from '../i18n';
+import { storeUrl } from '../config';
+interface Props { code: string; place: string; lazy?: boolean }
+const { code, place, lazy } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Apple has no badge in some languages. Then its rules say: use the English one
+const file = existsSync(`public/img/badge-${code}.svg`) ? code : 'en';
+const [, w, h] = readFileSync(`public/img/badge-${file}.svg`, 'utf8').match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)!.map(Number);
+---
+<a class="badge" href={storeUrl(code)} data-store={place}><img src={`${base}img/badge-${file}.svg`} width={Math.round((60 * w) / h)} height="60" alt={languages[code].badge} loading={lazy ? 'lazy' : undefined} /></a>

@@ -1,0 +1,24 @@
+---
+import { codes, languages, guides, pathFor } from '../i18n';
+import { storeUrl } from '../config';
+import type { Guide } from '../i18n/slugs';
+interface Props { code: string; guide?: Guide }
+const { code, guide } = Astro.props;
+const t = languages[code], base = import.meta.env.BASE_URL.replace(/\/?$/, '/'), home = base + pathFor(code);
+const short: Record<string, string> = { 'zh-Hans': '简', 'zh-Hant': '繁' };
+const link = (g: Guide) => ({ href: base + pathFor(code, g), 'aria-current': g === guide ? ('page' as const) : undefined });
+---
+<a class="skip" href="#play">{t.nav.skip}</a>
+<header>
+	<a class="brand" href={home}><img src={`${base}img/icon-180.png`} width="40" height="40" alt="" />Ellen</a>
+	<nav aria-label="Ellen">
+		<a {...link('rules')}>{t.nav.rules}</a>
+		<a href={`${guide ? home : ''}#boards`}>{t.nav.boards}</a>
+		<a {...link('daily')}>{guides[code].daily.name}</a>
+	</nav>
+	<details class="languages">
+		<summary aria-label={`${t.nav.language}: ${t.name}`}>{short[code] ?? code.toUpperCase()}</summary>
+		<ul>{codes.map((c) => <li><a href={base + pathFor(c, guide)} lang={c} hreflang={c} aria-current={c === code ? 'page' : undefined}>{languages[c].name}</a></li>)}</ul>
+	</details>
+	<a class="button small" href={storeUrl(code)} data-store="header">{t.nav.get}</a>
+</header>

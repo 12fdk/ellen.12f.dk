@@ -1,6 +1,0 @@
----
-import Landing from '../components/Landing.astro';
-import { codes, languages } from '../i18n';
-export const getStaticPaths = () => codes.filter((c) => c !== 'en').map((lang) => ({ params: { lang } }));
----
-<Landing t={languages[Astro.params.lang!]} />
