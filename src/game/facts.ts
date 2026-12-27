@@ -20,6 +20,6 @@ export function colourCounts(s: Shape): number[] {
 /** Country, language of the name, name. */
 export const NAMES = [
 	['US', 'en', 'Peg solitaire, marble solitaire'], ['GB', 'en', 'Solitaire'], ['FR', 'fr', 'Solitaire'], ['DE', 'de', 'Solitär, Steckhalma'],
-	['NL', 'nl', 'Solo noble'], ['ES', 'es', 'Senku'], ['BR', 'pt', 'Resta Um'], ['PL', 'pl', 'Samotnik'], ['TR', 'tr', 'Solo Test'],
+	['NL', 'nl', 'Solo noble, solitaire pinnenspel'], ['ES', 'es', 'Senku'], ['BR', 'pt', 'Resta Um'], ['PL', 'pl', 'Samotnik'], ['TR', 'tr', 'Solo Test'],
 	['IN', 'en', 'Brainvita'], ['JP', 'ja', 'ペグ・ソリティア'], ['CN', 'zh-Hans', '孔明棋, 独立钻石棋'],
 ] as const;
