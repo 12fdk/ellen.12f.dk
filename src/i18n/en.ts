@@ -72,7 +72,7 @@ export default {
 		items: [
 			{ title: 'A streak to keep', text: 'One new puzzle a day, and a count of the days you played in a row.', alt: 'The daily challenge screen with the number of marbles, the streak and a play button' },
 			{ title: 'Proof that you improve', text: 'Charts show how many marbles you leave, game by game.', alt: 'The statistics screen with best result, a progress chart and totals' },
-			{ title: 'A board you can feel', text: 'Every jump has a small tap and a sound. You can turn both off.', alt: 'The screen after a perfect game with one marble left' },
+			{ title: 'A board you can feel', text: 'You feel every jump as a light tap, and you hear it too.', alt: 'The screen after a perfect game with one marble left' },
 		],
 		free: 'Free. No ads. No in-app purchases. Works offline.',
 		needs: 'For iPhone with iOS 17 or later.',
