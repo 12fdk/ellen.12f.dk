@@ -98,7 +98,7 @@ header nav a:hover { text-decoration: underline; }
 .state strong { font: 800 1.5rem/1.1 var(--font-title); font-variant-numeric: tabular-nums; }
 .slot { min-height: 4rem; display: grid; align-items: center; justify-items: end; }
 .controls { display: flex; gap: .35rem; align-items: center; }
-.controls button:not(.button) { display: grid; justify-items: center; gap: .2rem; min-width: 4.4rem; min-height: 3.5rem; padding: .45rem .5rem; border-radius: 14px; font-size: .875rem; font-weight: 600; line-height: 1.1; transition: background .16s, scale .16s var(--ease); }
+.controls button:not(.button) { display: grid;  flex: none; justify-items: center; gap: .2rem; min-width: 4.4rem; min-height: 3.5rem; padding: .45rem .5rem; border-radius: 14px; font-size: .875rem; font-weight: 600; line-height: 1.1; transition: background .16s, scale .16s var(--ease); }
 .controls button:not(.button):active { scale: .95; }
 @media (hover: hover) { .controls button:not(.button, :disabled):hover { background: rgb(43 26 15 / .1); } }
 .controls button:disabled { opacity: .5; cursor: default; }
@@ -261,7 +261,7 @@ h1, h2, h3, .shapes, .boards strong, .others strong { overflow-wrap: break-word;
 	.bar { grid-template-columns: minmax(0, 1fr); }
 	.state { grid-template-columns: 1fr auto; align-items: baseline; }
 	.slot { justify-items: stretch; }
-	.controls { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+	.controls { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); gap: .2rem; }
 	.controls button:not(.button) { min-width: 0; padding-inline: .1rem; font-size: .8125rem; }
 	#result .button { padding-inline: .8rem; }
 	.note { grid-row: 2; min-height: 1.6em; }

@@ -34,7 +34,7 @@ export function problems(key, en, text, code) {
 	if (top.at(-1) === 'description' && text.length > 160) out.push(`too long: ${text.length} characters, at most 150`);
 	for (const w of ['Ellen', '12F', 'iPhone', 'App Store', 'Bergholt', 'Beasley', 'Wiegleb', 'Leibniz']) if (/^(Ellen|12F|iPhone|App Store)$/.test(w) && en.includes(w) && !text.includes(w)) out.push(`must have "${w}"`);
 	const script = SCRIPT[code];
-	const letters = text.replace(/\{\w+\}/g, '').match(/\p{L}/gu) ?? [];
+	const letters = text.replace(/\{\w+\}|Ellen|App Store|Wikipedia|iPhone|iOS|12F|Mercure galant|Senku|Brainvita/g, '').match(/\p{L}/gu) ?? [];
 	if (script && !FREE.test(key) && letters.length > 3) {
 		const own = letters.filter((c) => new RegExp(`[\\p{sc=${script}}]`, 'u').test(c)).length;
 		if (own / letters.length < 0.4) out.push('not translated');
