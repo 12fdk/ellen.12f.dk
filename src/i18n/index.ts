@@ -46,6 +46,30 @@ import uk from './uk.ts';
 import ukGuides from './pages/uk.ts';
 import ca from './ca.ts';
 import caGuides from './pages/ca.ts';
+import ja from './ja.ts';
+import jaGuides from './pages/ja.ts';
+import ko from './ko.ts';
+import koGuides from './pages/ko.ts';
+import zhHans from './zh-Hans.ts';
+import zhHansGuides from './pages/zh-Hans.ts';
+import zhHant from './zh-Hant.ts';
+import zhHantGuides from './pages/zh-Hant.ts';
+import th from './th.ts';
+import thGuides from './pages/th.ts';
+import vi from './vi.ts';
+import viGuides from './pages/vi.ts';
+import id from './id.ts';
+import idGuides from './pages/id.ts';
+import ms from './ms.ts';
+import msGuides from './pages/ms.ts';
+import hi from './hi.ts';
+import hiGuides from './pages/hi.ts';
+import bn from './bn.ts';
+import bnGuides from './pages/bn.ts';
+import ar from './ar.ts';
+import arGuides from './pages/ar.ts';
+import he from './he.ts';
+import heGuides from './pages/he.ts';
 
 export type Text = typeof en;
 export type Guides = typeof enGuides;
@@ -75,6 +99,18 @@ export const languages: Record<string, Text> = {
 	ru,
 	uk,
 	ca,
+	ja,
+	ko,
+	'zh-Hans': zhHans,
+	'zh-Hant': zhHant,
+	th,
+	vi,
+	id,
+	ms,
+	hi,
+	bn,
+	ar,
+	he,
 };
 export const guides: Record<string, Guides> = {
 	'en': enGuides,
@@ -101,6 +137,18 @@ export const guides: Record<string, Guides> = {
 	'ru': ruGuides,
 	'uk': ukGuides,
 	'ca': caGuides,
+	'ja': jaGuides,
+	'ko': koGuides,
+	'zh-Hans': zhHansGuides,
+	'zh-Hant': zhHantGuides,
+	'th': thGuides,
+	'vi': viGuides,
+	'id': idGuides,
+	'ms': msGuides,
+	'hi': hiGuides,
+	'bn': bnGuides,
+	'ar': arGuides,
+	'he': heGuides,
 };
 export const codes = Object.keys(languages);
 export { pathFor, fill, direction } from './paths.ts';
