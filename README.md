@@ -24,4 +24,22 @@ npm run build    # writes dist/
 **The daily puzzle must stay the same as in the app.** `src/game/daily.ts` copies `DailyChallenge.swift`.
 If the app changes how it makes the puzzle, change it here too and make a new `tests/daily.json`.
 
+## Umami events
+
+Every event also has `lang`. The tracker runs only on `ellen.12f.dk`, not on localhost.
+
+| Event | When | Data |
+|---|---|---|
+| `app-store-click` | A link to the App Store | `place`: header, hero, result, free, end |
+| `game-start` | First jump in a game | `board`, `daily` |
+| `game-end` | No jumps left | `board`, `left`, `best` (true = best possible), `daily`, `hints` used |
+| `play-again` | Play again after a game | `board`, `daily` |
+| `hint` | A hint was shown | `board`, `daily`, `marbles` left |
+| `board-pick` | Another board, or today's | `board`, `daily` |
+| `section-view` | A section was reached, once per visit to the page | `section` |
+| `question-open` | A question was opened | `question`: number from the top |
+| `language-change` | Another language was chosen | `to` |
+
+Taps on Safari's own App Store banner can't be measured.
+
 Tasks are in the GitHub issues. #21 has the plan.

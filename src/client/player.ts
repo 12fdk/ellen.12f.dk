@@ -73,7 +73,7 @@ export function player() {
 		const verdict = n === 1 || (!isDaily && n <= best) ? t.perfect : isDaily ? text.daily.streak : say(n === best + 1 ? t.close : t.over, { best });
 		tell(verdict);
 		$('result').hidden = false; $('controls').hidden = true;
-		track('game-end', { board: shape, left: n, daily: isDaily });
+		track('game-end', { board: shape, left: n, best: n === 1 || (!isDaily && n <= best), daily: isDaily, hints: 3 - hints });
 		if (n === 1) {
 			knock(3);
 			const last = view.marble(cells.indexOf(1));
@@ -180,13 +180,14 @@ export function player() {
 	});
 	const restart = () => load(shape, first, isDaily);
 	$('restart').addEventListener('click', restart);
-	$('again').addEventListener('click', () => { restart(); focusHole(0); });
+	$('again').addEventListener('click', () => { track('play-again', { board: shape, daily: isDaily }); restart(); focusHole(0); });
 	$('hint').addEventListener('click', () => {
 		// Follow the known perfect game while the player is on it, else search from here.
 		const line = isDaily ? [] : solution(shape);
 		const onLine = past.every((m, i) => line[i]?.from === m.from && line[i]?.to === m.to) && line[past.length];
 		const m = onLine || bestMove(shape, cells);
 		if (!m || !hints) return;
+		track('hint', { board: shape, daily: isDaily, marbles: count(cells) });
 		hints--; picked = -1; clearHint(); paint();
 		view.hole(m.from)!.classList.add('hinted'); view.hole(m.to)!.classList.add('hinted');
 		tell(`${label(m.from)} → ${label(m.to)}`);
